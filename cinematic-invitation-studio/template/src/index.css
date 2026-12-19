@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-deep: var(--deep);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-script: var(--font-script);
+}
+:root { --paper:#fff6e5; --ink:#2b1a14; --accent:#c8962e; --accent2:#8e1c34; --deep:#4a0e1c;
+  --font-display:"Cinzel",serif; --font-body:"Cormorant Garamond",serif; --font-script:"Great Vibes",cursive; }
+html { -webkit-text-size-adjust:100%; }
+html.lenis, html.lenis body { height:auto; }
+.lenis.lenis-smooth { scroll-behavior:auto !important; }
+.lenis.lenis-stopped { overflow:hidden; }
+body { margin:0; background:var(--deep); color:var(--ink); font-family:var(--font-body), "Noto Serif Devanagari", serif; overscroll-behavior-y:none; overflow-x:hidden; }
+img { max-width:100%; display:block; }
+.safe-b { padding-bottom:max(1rem, env(safe-area-inset-bottom)); }
+.gold-text { background:linear-gradient(100deg, var(--accent) 0%, #fff1b8 45%, var(--accent) 70%, #fff1b8 100%); -webkit-background-clip:text; background-clip:text; color:transparent; background-size:200% 100%; animation:shine 6s linear infinite; }
+@keyframes shine { to { background-position:-200% 0; } }
+.eq span { display:block; width:3px; background:currentColor; border-radius:2px; animation:eq 1s ease-in-out infinite; }
+.eq span:nth-child(2){animation-delay:.2s} .eq span:nth-child(3){animation-delay:.4s} .eq span:nth-child(4){animation-delay:.1s}
+.eq.off span { animation:none; height:3px !important; }
+@keyframes eq { 0%,100%{height:4px} 50%{height:16px} }
+@keyframes floaty { 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-8px) } }
+@keyframes pulseRing { 0%{ box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent) } 100%{ box-shadow:0 0 0 26px transparent } }
+.pulse-ring { animation:pulseRing 1.8s ease-out infinite; }
+.no-select { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+button { font:inherit; }
+.focus-ring:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media (prefers-reduced-motion: reduce) { .gold-text,.eq span,.pulse-ring { animation:none; } }

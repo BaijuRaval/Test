@@ -1,0 +1,30 @@
+// EXAMPLE 2: a child's birthday with its own identity (storybook book-opening, jungle colours, balloons, confetti, blob photo masks).
+export default {
+  language: "en", languages: ["en", "hi"], theme: "playful",
+  colors: { paper: "#fffbe8", ink: "#1f3b2d", accent: "#ffb300", accent2: "#e4572e", deep: "#0f5132" },
+  fonts: { display: "Fredoka", body: "Nunito", script: "Pacifico" },
+  fontsUrl: "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700&family=Pacifico&family=Noto+Sans+Devanagari:wght@400;700&display=swap",
+  meta: { title: { en: "Kiaan's Jungle Birthday Adventure", hi: "कियान का जंगल बर्थडे" }, description: { en: "Kiaan is turning 5! Join the jungle party on 23 January 2027.", hi: "कियान 5 साल का हो रहा है! 23 जनवरी 2027 को जंगल पार्टी में आइए।" }, url: "https://example.com/kiaan-5", ogImage: "/img/og.jpg", favicon: "/img/favicon.svg" },
+  event: { type: "birthday", dateISO: "2027-01-23T16:00:00+05:30", endISO: "2027-01-23T19:30:00+05:30", title: { en: "Kiaan turns 5!", hi: "कियान हुआ 5 साल का!" },
+    kicker: { en: "Roar! You are invited to", hi: "दहाड़! आपको बुलाया है" }, tagline: { en: "a wild jungle birthday adventure", hi: "एक मज़ेदार जंगल बर्थडे एडवेंचर में" }, hashtag: "#Kiaan5",
+    hosts: [{ name: { en: "Kiaan", hi: "कियान" }, role: { en: "Turning 5", hi: "5 साल का" }, parents: { en: "Son of Riya & Karan", hi: "रिया और करन का बेटा" }, photo: "/img/groom.webp" }], monogram: "K5" },
+  opening: { preset: "book", monogram: "K5", video: { src: "/video/intro.mp4", srcWebm: "/video/intro.webm", poster: "/img/video-poster.webp" }, rive: { src: "/rive/invitation.riv", stateMachine: "State Machine 1", trigger: "open", duration: 4500 } },
+  hero3d: "balloons", particles: "confetti", motif: "confetti", maskShape: "blob",
+  venue: { name: { en: "Wild Play Garden", hi: "वाइल्ड प्ले गार्डन" }, address: { en: "Sector 21, Gandhinagar, Gujarat", hi: "सेक्टर 21, गांधीनगर, गुजरात" }, mapsQuery: "Gandhinagar, Gujarat", image: "/img/venue.webp" },
+  schedule: [
+    { time: "2027-01-23T16:00:00+05:30", icon: "star", title: { en: "Safari Arrival", hi: "सफारी आगमन" }, desc: { en: "Face painting, animal masks and welcome juice.", hi: "फेस पेंटिंग, जानवरों के मास्क और वेलकम जूस।" } },
+    { time: "2027-01-23T17:00:00+05:30", icon: "music", title: { en: "Jungle Games", hi: "जंगल गेम्स" }, desc: { en: "Treasure hunt, musical chairs and a puppet show.", hi: "ट्रेज़र हंट, म्यूज़िकल चेयर और कठपुतली शो।" } },
+    { time: "2027-01-23T18:00:00+05:30", icon: "cake", title: { en: "Cake Cutting", hi: "केक कटिंग" }, desc: { en: "Sing along as Kiaan blows out five candles!", hi: "कियान पाँच मोमबत्तियाँ बुझाएगा, साथ में गाइए!" } },
+    { time: "2027-01-23T18:45:00+05:30", icon: "dinner", title: { en: "Party Snacks", hi: "पार्टी स्नैक्स" }, desc: { en: "Pizza, pasta and ice-cream for everyone.", hi: "सबके लिए पिज़्ज़ा, पास्ता और आइसक्रीम।" } },
+  ],
+  story: { heading: { en: "Meet the birthday cub", hi: "मिलिए हमारे शेर से" }, text: { en: "Kiaan loves dinosaurs, mango ice-cream and splashing in puddles. This year he wants a jungle party full of friends, laughter and roaring. Come dressed as your favourite animal!", hi: "कियान को डायनासोर, आम की आइसक्रीम और पानी में छप-छप करना पसंद है। इस साल उसे दोस्तों, हँसी और दहाड़ से भरी जंगल पार्टी चाहिए। अपने पसंदीदा जानवर बनकर आइए!" }, image: "/img/story.webp" },
+  gallery: [{ src: "/img/g1.webp", alt: "Baby Kiaan" }, { src: "/img/g2.webp", alt: "First steps" }, { src: "/img/g3.webp", alt: "Beach day" }, { src: "/img/g4.webp", alt: "Cake smash" }, { src: "/img/g5.webp", alt: "Zoo trip" }],
+  scratch: { prompt: { en: "Scratch for the party secret!", hi: "पार्टी का राज़ खुरचकर देखिए!" }, reveal: { en: "Dress code: your favourite animal 🦁 Prize for the best costume!", hi: "ड्रेस कोड: आपका पसंदीदा जानवर 🦁 सबसे अच्छी पोशाक पर इनाम!" } },
+  rsvp: { whatsapp: "919999999999", endpoint: "", maxGuests: 5, meals: ["Veg", "Jain"], deadlineISO: "2027-01-18T00:00:00+05:30" },
+  share: { text: { en: "Join Kiaan's jungle birthday party! 🦁🎈", hi: "कियान की जंगल बर्थडे पार्टी में आइए! 🦁🎈" } },
+  music: { tracks: { opening: "/audio/jingle.mp3", main: "/audio/upbeat.mp3", celebration: "/audio/upbeat.mp3" }, volume: 0.5 },
+  sections: [
+    { type: "hero", music: "main", anim: "splitWords" }, { type: "transition", preset: "iris" }, { type: "story", anim: "wordScrub" }, { type: "events", anim: "drawLine" },
+    { type: "gallery", anim: "horizontalPin" }, { type: "scratch" }, { type: "venue", anim: "irisMap" }, { type: "countdown", music: "celebration" }, { type: "rsvp" }, { type: "footer" },
+  ],
+};
