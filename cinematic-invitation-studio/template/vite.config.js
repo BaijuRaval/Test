@@ -42,6 +42,7 @@ function inviteHead() {
   };
 }
 export default defineConfig({
+  base: process.env.BASE || "/",
   plugins: [react(), tailwindcss(), inviteHead()],
   build: {
     target: "es2020",
