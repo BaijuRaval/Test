@@ -65,8 +65,8 @@ export default function Stage3D({ hero3d = "rings", particles = "petals" }) {
       const dt = Math.min(0.05, (now - last) / 1000); last = now; const time = now / 1000; const sy = scrollY, vh = innerHeight, prog = Math.min(1, sy / (vh * 1.0));
       if (frames++ < 90) { acc += dt; } else if (frames === 91 && !lowQ && acc / 90 > 0.034) { lowQ = true; renderer.setPixelRatio(1); renderer.setSize(w, h, false); if (pMesh?.isInstancedMesh) pMesh.count = Math.floor(N / 2); }
       if (hero) {
-        const s = (w < 600 ? 0.78 : 0.9) * (1 - prog * 0.85); hero.visible = prog < 0.98; hero.scale.setScalar(Math.max(0.001, s));
-        hero.rotation.y = time * 0.5 + sy * 0.004 + mouse.x * 0.4; hero.rotation.x = Math.sin(time * 0.6) * 0.15 + mouse.y * 0.25 + prog * 1.2; hero.position.y = (w < 600 ? 2.15 : 1.75) + Math.sin(time) * 0.12 + prog * 2.5;
+        const s = (w < 600 ? 0.6 : 0.8) * (1 - prog * 0.85); hero.visible = prog < 0.98; hero.scale.setScalar(Math.max(0.001, s));
+        hero.rotation.y = time * 0.5 + sy * 0.004 + mouse.x * 0.4; hero.rotation.x = Math.sin(time * 0.6) * 0.15 + mouse.y * 0.25 + prog * 1.2; hero.position.x = w < 600 ? 0 : 3.7; hero.position.y = (w < 600 ? 2.8 : 0.9) + Math.sin(time) * 0.12 + prog * 2.5;
         if (hero3d === "rings") { hero.children[0].position.x = -0.55 - Math.sin(prog * 3) * 0.4; hero.children[1].position.x = 0.55 + Math.sin(prog * 3) * 0.4; }
         if (hero3d === "balloons") hero.children.forEach((c) => { if (c.userData.ph !== undefined) c.position.y = c.userData.y0 + Math.sin(time * 1.1 + c.userData.ph) * 0.12; });
       }

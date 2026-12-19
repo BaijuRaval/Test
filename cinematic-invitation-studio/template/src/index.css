@@ -31,3 +31,23 @@ img { max-width:100%; display:block; }
 button { font:inherit; }
 .focus-ring:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 @media (prefers-reduced-motion: reduce) { .gold-text,.eq span,.pulse-ring { animation:none; } }
+/* ---- Scene animations ---- */
+.scene .win { fill: var(--accent); opacity: .85; animation: flick 5s ease-in-out infinite; }
+.scene .star { animation: twinkle 3.4s ease-in-out infinite; }
+.scene .sunpulse { animation: sunpulse 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.scene .cloud { animation: cloud 60s linear infinite; }
+.scene .ripple { animation: ripple 4s ease-in-out infinite; }
+.scene .lantern { animation: lantern linear infinite; }
+.scene .sway { animation: sway 5s ease-in-out infinite alternate; }
+.scene .burst { animation: burst 4s ease-out infinite; opacity: 0; }
+.scene .reflect { animation: shimmer 5s ease-in-out infinite; }
+@keyframes flick { 0%,100% { opacity: .55 } 40% { opacity: 1 } 70% { opacity: .75 } }
+@keyframes twinkle { 0%,100% { opacity: .15 } 50% { opacity: 1 } }
+@keyframes sunpulse { 0%,100% { transform: scale(1); opacity: .9 } 50% { transform: scale(1.08); opacity: 1 } }
+@keyframes cloud { from { transform: translateX(-12%) } to { transform: translateX(12%) } }
+@keyframes ripple { 0%,100% { transform: translateX(-6px); opacity: .25 } 50% { transform: translateX(6px); opacity: .6 } }
+@keyframes lantern { 0% { transform: translateY(140px); opacity: 0 } 10% { opacity: 1 } 90% { opacity: 1 } 100% { transform: translateY(-1500px) translateX(40px); opacity: 0 } }
+@keyframes sway { from { transform: rotate(-1.6deg) } to { transform: rotate(1.6deg) } }
+@keyframes burst { 0% { transform: scale(.2); opacity: 0 } 15% { opacity: 1 } 100% { transform: scale(1.5); opacity: 0 } }
+@keyframes shimmer { 0%,100% { transform: translate(0, 0) } 50% { transform: translateX(3px) } }
+@media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } }

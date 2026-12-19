@@ -13,13 +13,14 @@ import AudioControl from "./components/AudioControl";
 const Stage3D = lazy(() => import("./components/Stage3D"));
 
 // Merge theme defaults + config + URL previews (?opening=book&lang=hi&theme=temple&hero3d=heart&particles=snow)
+const SCENE_BY_THEME = { royal: "palace", temple: "temple", garden: "garden", midnight: "night", festival: "palace", playful: "jungle", pastel: "garden", corporate: "night" };
 function resolve() {
   const q = (k) => query(k);
   const themeName = q("theme") || base.theme || "royal"; const th = THEMES[themeName] || THEMES.royal;
   const opening = { ...(base.opening || {}), preset: q("opening") || base.opening?.preset || th.opening };
   const fromQuery = !!q("theme");
   return {
-    ...base, opening, themeName, th,
+    ...base, opening, themeName, th, scene: q("scene") || base.scene || SCENE_BY_THEME[themeName] || "palace",
     colors: { ...th.colors, ...(fromQuery ? {} : base.colors) },
     fonts: { ...th.fonts, ...(fromQuery ? {} : base.fonts) },
     hero3d: q("hero3d") || (fromQuery ? th.hero3d : base.hero3d ?? th.hero3d),
@@ -27,6 +28,7 @@ function resolve() {
     motif: fromQuery ? th.motif : base.motif ?? th.motif, maskShape: fromQuery ? th.mask : base.maskShape ?? th.mask,
   };
 }
+export function applyThemeFor() { const c = resolve(); applyTheme(c, !c.fontsUrl || !!query("theme")); return c; }
 function applyTheme(cfg, injectFonts) {
   const r = document.documentElement.style, c = cfg.colors, f = cfg.fonts;
   Object.entries({ paper: c.paper, ink: c.ink, accent: c.accent, accent2: c.accent2, deep: c.deep }).forEach(([k, v]) => r.setProperty("--" + k, v));
@@ -40,6 +42,8 @@ function applyTheme(cfg, injectFonts) {
 export default function App() {
   const cfg = useMemo(resolve, []);
   const [lang, setLangS] = useState(() => { const q = query("lang") || store.get("inv-lang") || cfg.language || "en"; return (cfg.languages || ["en"]).includes(q) ? q : cfg.language || "en"; });
+  const [hideLang, setHideLang] = useState(false);
+  useEffect(() => { let y = 0; const f = () => { const n = scrollY; setHideLang(n > 300 && n > y); y = n; }; addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
   const [opened, setOpened] = useState(false); const [overlay, setOverlay] = useState(true); const [stage, setStage] = useState(false);
   const setLang = (l) => { setLangS(l); store.set("inv-lang", l); };
 
@@ -70,7 +74,7 @@ export default function App() {
       </main>
       <AudioControl label={ctx.t("music")} />
       {cfg.languages?.length > 1 && opened && (
-        <div className="fixed left-3 top-3 z-[60] flex overflow-hidden rounded-full border border-accent/60 bg-deep/80 text-xs backdrop-blur safe-b">
+        <div className={`fixed left-3 top-3 z-[60] flex overflow-hidden rounded-full border border-accent/60 bg-deep/80 text-xs backdrop-blur safe-b transition duration-500 ${hideLang ? "-translate-y-16 opacity-0" : ""}`}>
           {cfg.languages.map((l) => <button key={l} onClick={() => setLang(l)} className={`focus-ring px-3 py-2 ${l === lang ? "bg-accent text-deep" : "text-accent"}`} aria-pressed={l === lang}>{LANG_NAMES[l] || l}</button>)}
         </div>
       )}
