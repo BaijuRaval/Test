@@ -4,7 +4,7 @@ import { useGsap } from "../lib/hooks";
 import { reveal } from "../presets/animations";
 import { audio } from "../lib/audio";
 import { downloadICS, waLink } from "../lib/utils";
-import Scene from "../components/Scene";
+import Backdrop from "../components/Backdrop";
 import { Pill } from "./common";
 
 export default function Footer() {
@@ -15,7 +15,7 @@ export default function Footer() {
   const cal = () => downloadICS({ title: tx(cfg.event.title), start: cfg.event.dateISO, end: cfg.event.endISO, location: tx(cfg.venue.address) });
   return (
     <footer id="footer" ref={root} className="relative overflow-hidden bg-deep px-5 pb-28 pt-28 text-center text-paper">
-      <Scene kind={cfg.scene} mood="dawn" trigger={root} zoom={false} />
+      <Backdrop name="footer" kind={cfg.scene} mood="dawn" trigger={root} zoom={false} />
       <div className="absolute inset-0 bg-deep/45" />
       <div className="ft-in relative z-10">
         <p className="text-sm uppercase tracking-[0.4em] text-accent" style={{ fontFamily: "var(--font-display)" }}>{t("withLove")}</p>

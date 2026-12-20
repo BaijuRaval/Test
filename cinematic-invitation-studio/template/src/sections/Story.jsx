@@ -3,7 +3,7 @@ import { useInvite } from "../lib/context";
 import { gsap, SplitText } from "../lib/scroll";
 import { useGsap, useCue } from "../lib/hooks";
 import { Motif } from "../presets/ornaments";
-import Scene from "../components/Scene";
+import Backdrop from "../components/Backdrop";
 import MaskImage from "../components/MaskImage";
 
 // Pinned cinematic scene: words of the story light up while the photo grows out of its mask and the motif turns.
@@ -20,7 +20,7 @@ export default function Story({ s }) {
   }, [lang]);
   return (
     <section id="story" ref={root} className="relative flex min-h-[100dvh] items-center overflow-hidden bg-deep text-paper">
-      <Scene kind={cfg.scene} mood="dawn" trigger={root} lanterns={false} zoom={false} parallax={false} />
+      <Backdrop name="story" kind={cfg.scene} mood="dawn" trigger={root} lanterns={false} zoom={false} parallax={false} />
       <div className="absolute inset-0 bg-deep/70" />
       <div ref={mt} className="pointer-events-none absolute -right-[20%] top-1/2 w-[90vmin] -translate-y-1/2 text-accent opacity-[0.10]"><Motif kind={cfg.motif} className="w-full" /></div>
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-6 py-10 md:grid-cols-2 md:gap-14">
