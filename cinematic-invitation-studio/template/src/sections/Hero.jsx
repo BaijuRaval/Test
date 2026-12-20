@@ -26,10 +26,10 @@ export default function Hero({ s, opened }) {
       .to(".h-tag", { autoAlpha: 1, y: 0, duration: 1 }, 1.6).to(".h-date", { autoAlpha: 1, y: 0, duration: 1 }, 1.9).to(".h-cue", { autoAlpha: 1, duration: 1 }, 2.4);
   }, [opened, lang]);
   return (
-    <section id="hero" ref={root} className={`relative grid min-h-[100dvh] justify-items-center overflow-hidden px-5 text-center text-paper ${cfg.photos?.hero ? "items-end pb-[12dvh] sm:items-start sm:pb-0 sm:pt-[8dvh]" : "items-center"}`} style={{ background: "var(--deep)" }}>
+    <section id="hero" ref={root} className={`relative grid min-h-[100dvh] justify-items-center overflow-hidden px-5 text-center text-paper ${cfg.photos?.heroCouple ? "items-start pt-[9dvh]" : cfg.photos?.hero ? "items-end pb-[12dvh] sm:items-start sm:pb-0 sm:pt-[8dvh]" : "items-center"}`} style={{ background: "var(--deep)" }}>
       <Backdrop name="hero" kind={cfg.scene} mood={cfg.mood || "dusk"} trigger={root} pos="50% 55%" shade={0.55} />
       <div ref={motif} className="pointer-events-none absolute left-1/2 top-[34%] w-[110vmax] max-w-none -translate-x-1/2 -translate-y-1/2 text-accent opacity-[0.07]"><Motif kind={cfg.motif} className="w-full" /></div>
-      <div ref={content} className={`relative z-10 flex flex-col items-center drop-shadow-[0_4px_30px_rgba(0,0,0,.55)] ${cfg.photos?.hero ? "" : "mt-[-9dvh] sm:mt-[-30dvh]"}`}>
+      <div ref={content} className={`relative z-10 flex flex-col items-center drop-shadow-[0_4px_30px_rgba(0,0,0,.55)] ${cfg.photos?.hero || cfg.photos?.heroCouple ? "" : "mt-[-9dvh] sm:mt-[-30dvh]"}`}>
         <div className="pointer-events-none absolute -inset-x-16 -inset-y-10 -z-10 rounded-[50%]" style={{ background: "radial-gradient(closest-side, rgba(0,0,0,.5), rgba(0,0,0,.25) 60%, transparent)" }} />
         <div className="h-in h-kick mb-4 translate-y-4 text-[11px] uppercase tracking-[0.45em] text-accent sm:text-sm" style={{ fontFamily: "var(--font-display)" }}>{tx(cfg.event.kicker)}</div>
         <h1 className="flex flex-col items-center gap-0 leading-[1.05]" style={{ fontFamily: "var(--font-script), var(--font-display)" }}>

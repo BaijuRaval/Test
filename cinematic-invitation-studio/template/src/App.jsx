@@ -1,3 +1,4 @@
+import Loader from "./components/Loader";
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import base from "./config/invitation.config.js";
 import { THEMES } from "./config/themes.js";
@@ -44,7 +45,7 @@ export default function App() {
   const [lang, setLangS] = useState(() => { const q = query("lang") || store.get("inv-lang") || cfg.language || "en"; return (cfg.languages || ["en"]).includes(q) ? q : cfg.language || "en"; });
   const [hideLang, setHideLang] = useState(false);
   useEffect(() => { let y = 0; const f = () => { const n = scrollY; setHideLang(n > 300 && n > y); y = n; }; addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
-  const [opened, setOpened] = useState(false); const [overlay, setOverlay] = useState(true); const [stage, setStage] = useState(false);
+  const [opened, setOpened] = useState(false); const [overlay, setOverlay] = useState(true); const [stage, setStage] = useState(false); const [loaded, setLoaded] = useState(false);
   const setLang = (l) => { setLangS(l); store.set("inv-lang", l); };
 
   useMemo(() => applyTheme(cfg, !cfg.fontsUrl || !!query("theme")), [cfg]);
@@ -78,7 +79,8 @@ export default function App() {
           {cfg.languages.map((l) => <button key={l} onClick={() => setLang(l)} className={`focus-ring px-3 py-2 ${l === lang ? "bg-accent text-deep" : "text-accent"}`} aria-pressed={l === lang}>{LANG_NAMES[l] || l}</button>)}
         </div>
       )}
-      {overlay && <Suspense fallback={<div className="fixed inset-0 z-[100]" style={{ background: "var(--deep)" }} />}><Opening onTap={onTap} reveal={reveal} done={done} /></Suspense>}
+      {!loaded && <Loader cfg={cfg} onDone={() => setLoaded(true)} />}
+      {overlay && loaded && <Suspense fallback={<div className="fixed inset-0 z-[100]" style={{ background: "var(--deep)" }} />}><Opening onTap={onTap} reveal={reveal} done={done} /></Suspense>}
     </Ctx.Provider>
   );
 }
